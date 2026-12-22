@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de adornos de Navidad 3D · EXPERTOS3D</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--azul:#2563EB;--tinta:#0F172A;--gris:#64748B;--linea:#E2E8F0;--fondo:#F8FAFC}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:#fff}
+.an{display:grid;grid-template-columns:340px 1fr;min-height:100vh}
+.an-panel{border-right:1px solid var(--linea);padding:18px 18px 28px;overflow-y:auto;max-height:100vh;background:var(--fondo)}
+.an-panel h1{font-size:19px;margin:0 0 4px}
+.an-sub{color:var(--gris);font-size:13px;margin:0 0 16px}
+.an-sec{margin:0 0 18px}
+.an-sec>h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris);margin:0 0 8px}
+.an-seg{display:flex;flex-wrap:wrap;gap:6px}
+.an-seg+.an-seg{margin-top:8px}
+.an-seg button{border:1px solid var(--linea);background:#fff;border-radius:8px;padding:6px 9px;font:inherit;font-size:13px;cursor:pointer;color:var(--tinta)}
+.an-seg button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.an-fila{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px}
+.an-fila label{min-width:118px}
+.an-fila input[type=number]{width:84px;padding:5px 7px;border:1px solid var(--linea);border-radius:8px;font:inherit}
+.an-fila input[type=text]{flex:1;min-width:0;padding:5px 7px;border:1px solid var(--linea);border-radius:8px;font:inherit}
+.an-fila select{padding:5px 7px;border:1px solid var(--linea);border-radius:8px;font:inherit;background:#fff}
+.an-mini{font-size:12px;color:var(--gris);margin-top:4px}
+.an-num{font-size:14px;margin-top:8px}
+.an-num b{font-size:18px}
+.an-info{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:10px 12px;font-size:14px}
+.an-info table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+.an-info td{padding:3px 0;border-top:1px solid var(--linea)}
+.an-info td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.an-aviso{color:#B45309;font-size:13px;margin-top:6px}
+.an-btns{display:flex;gap:8px}
+.an-btns button{flex:1;border:0;border-radius:10px;padding:11px;font:inherit;font-weight:600;cursor:pointer;background:var(--azul);color:#fff}
+.an-btns button.sec{background:#fff;color:var(--azul);border:1px solid var(--azul)}
+.an-btns button:disabled{opacity:.5;cursor:default}
+.an-file{display:block;border:1.5px dashed #94A3B8;border-radius:10px;padding:14px;text-align:center;font-size:14px;cursor:pointer;background:#fff}
+.an-st{font-size:13px;color:var(--gris);min-height:1.4em;margin-top:8px}
+.an-st.err{color:#B91C1C}
+.an-vista{position:relative;background:linear-gradient(#F1F5F9,#fff)}
+.an-vista canvas{display:block;width:100%;height:100%}
+.an-titulo{position:absolute;left:18px;top:14px;pointer-events:none}
+.an-titulo b{display:block;font-size:20px}
+.an-titulo i{color:var(--gris)}
+.an-guia{margin-top:18px;border:1px solid #E2E8F0;border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.5}
+.an-guia summary{cursor:pointer;font-weight:600}
+.an-guia h3{font-size:13px;margin:12px 0 4px}
+.an-guia ul{margin:0;padding-left:18px}
+.an-guia li{margin:3px 0}
+.an-pie{font-size:12px;color:var(--gris);margin-top:18px}
+[hidden]{display:none!important}
+.an-mas{border:1px solid var(--azul);background:#fff;color:var(--azul);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+@media(max-width:820px){.an{grid-template-columns:1fr;grid-template-rows:auto 1fr}.an-vista{order:-1;position:sticky;top:0;z-index:2;height:44vh;border-bottom:1px solid var(--linea)}.an-panel{max-height:none;border-right:0}.an-titulo{top:8px}.an-titulo b{font-size:16px}}
+</style>
+</head>
+<body>
+<style>
+/* ПК: настройки в две колонки, чтобы панель помещалась без прокрутки */
+@media(min-width:821px){body.en-pagina .an{background:#141110;min-height:0}body.en-pagina .an-vista{height:var(--vvh,100vh);align-self:start;will-change:transform}}
+@media(min-width:1060px){.an{grid-template-columns:minmax(560px,46%) 1fr}.an-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px}}
+.an-vista{background:radial-gradient(ellipse at 50% 30%,#4A403A 0%,#272120 55%,#141110 100%)}
+.an-titulo b{color:#F8F5EE}.an-titulo i{color:#CFC4B8}
+.pal{display:flex;flex-wrap:wrap;gap:6px}
+.pal button{display:flex;align-items:center;gap:6px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:5px 10px 5px 6px;font:inherit;font-size:13px;cursor:pointer;color:var(--tinta)}
+.pal button[aria-pressed=true]{border-color:var(--tinta);box-shadow:0 0 0 1px var(--tinta)}
+.pal i{display:inline-flex}.pal i span{width:13px;height:13px;border-radius:50%;margin-left:-4px;border:1.5px solid #fff;box-shadow:0 0 0 .5px #94A3B8}
+.pal i span:first-child{margin-left:0}
+</style>
+</head>
+<body>
+<div class="an">
+ <aside class="an-panel">
+  <h1>Adornos de Navidad 3D</h1>
+  <p class="an-sub">Copos de nieve únicos, estrellas, medallones y bolas con nombre, árboles de encastre y figuras clásicas para imprimir planos o en dos mitades, sin soportes.</p>
+
+  <div class="an-cols"><div class="an-col">
+  <div class="an-sec"><h2>Adorno</h2>
+   <div class="an-seg" id="modo"><button data-m="copo" aria-pressed="true">Copo de nieve</button><button data-m="estrella">Estrella</button><button data-m="bola">Medallón con nombre</button><button data-m="bola3d">Bola 3D con nombre</button><button data-m="arbol">Árbol 3D</button><button data-m="figura">Figuras</button></div>
+  </div>
+
+  <div class="an-sec"><h2>Colores</h2>
+   <div class="pal" id="paleta"></div>
+   <div class="pal" id="monocol" hidden style="margin-top:8px"></div>
+   <p class="an-mini" id="palmini"></p>
+  </div>
+
+  <div class="an-sec" id="seccopo"><h2>Copo de nieve</h2>
+   <div class="an-seg" id="estilo"><button data-s="dendrita" aria-pressed="true">Dendrita</button><button data-s="estelar">Estelar</button><button data-s="placa">Placa</button></div>
+   <p class="an-mini" id="estmini"></p>
+   <div class="an-fila"><label for="semilla">Copo nº</label><input type="number" id="semilla" min="1" max="99999" step="1" value="2026"><button class="an-mas" id="otro">Otro copo</button></div>
+   <p class="an-mini">Cada número da un copo distinto y siempre el mismo: apúntalo para repetirlo.</p>
+   <div class="an-fila"><label><input type="checkbox" id="lote"> Lote de 6 copos distintos</label></div>
+   <div class="an-fila"><label><input type="checkbox" id="brillo" checked> Relieve en otro color</label></div>
+   <p class="an-mini">Añade una capa de 0,6 mm encima del copo para imprimirla en otro color, por ejemplo blanco sobre azul.</p>
+  </div>
+
+  <div class="an-sec" id="secestrella" hidden><h2>Estrella</h2>
+   <div class="an-seg" id="puntas"><button data-p="5" aria-pressed="true">5 puntas</button><button data-p="6">6 puntas</button><button data-p="8">8 puntas</button></div>
+   <div class="an-seg" id="estiloe"><button data-e="facetada" aria-pressed="true">Facetada</button><button data-e="maciza">Maciza</button><button data-e="calada">Calada</button><button data-e="contorno">Contorno</button></div>
+   <div class="an-fila"><label><input type="checkbox" id="enc3d"> Estrella 3D de encastre</label></div>
+   <p class="an-mini">Dos piezas planas que se encajan en cruz: sirve de punta para el árbol o para colgar.</p>
+  </div>
+
+  <div class="an-sec" id="secbola" hidden><h2 id="bolah2">Medallón con nombre</h2>
+   <div class="an-fila"><label for="nombre">Nombre</label><input type="text" id="nombre" maxlength="14" value="Lucía"></div>
+   <div id="medopc"><div class="an-seg" id="deco"><button data-d="lisa">Lisa</button><button data-d="bandas" aria-pressed="true">Con bandas</button></div>
+   <p class="an-mini">Silueta plana de bola. Letras y bandas en relieve de 0,8 mm para imprimirlas en otro color. El capuchón y la argolla salen como pieza aparte en el 3MF.</p></div>
+   <div id="b3opc"><p class="an-mini">Esfera hueca en dos mitades que se imprimen con la cúpula hacia arriba, sin soportes. El nombre va en relieve de 0,8 mm sobre la mitad delantera, en lo más alto de la impresión. Se unen con pegamento y tres pasadores hechos con trozos de filamento de 1,75 mm.</p>
+   <div class="an-seg" id="deco3d"><button data-d="lisa">Solo el nombre</button><button data-d="franjas" aria-pressed="true">Franjas doradas</button><button data-d="copos">Copos alrededor</button></div>
+   <div class="an-fila"><label><input type="checkbox" id="b3mont" checked> Ver la bola montada</label></div></div>
+  </div>
+
+  <div class="an-sec" id="secarbol" hidden><h2>Árbol 3D</h2>
+   <div class="an-seg" id="pisos"><button data-p="3">3 pisos</button><button data-p="4" aria-pressed="true">4 pisos</button><button data-p="5">5 pisos</button></div>
+   <div class="an-fila"><label><input type="checkbox" id="estrellaarb" checked> Estrella en la punta</label></div>
+   <div class="an-fila"><label><input type="checkbox" id="bolitas" checked> Bolitas de colores</label></div>
+   <p class="an-mini">Dos siluetas con una ranura cada una: se encajan en cruz y el árbol se sostiene solo.</p>
+  </div>
+
+  <div class="an-sec" id="secfigura" hidden><h2>Figura</h2>
+   <div class="an-seg" id="figura"><button data-f="campana" aria-pressed="true">Campana</button><button data-f="jengibre">Hombre de jengibre</button><button data-f="calcetin">Calcetín</button><button data-f="muneco">Muñeco de nieve</button><button data-f="baston">Bastón de caramelo</button><button data-f="angel">Ángel</button></div>
+   <p class="an-mini" id="figmini"></p>
+   <div class="an-fila" id="filanomfig"><label for="nomfig">Nombre en el puño</label><input type="text" id="nomfig" maxlength="10" value="Pablo"></div>
+  </div>
+
+  </div><div class="an-col">
+  <div class="an-sec"><h2>Medidas</h2>
+   <div class="an-fila"><label for="tam" id="tamlbl">Diámetro (mm)</label><input type="number" id="tam" min="30" max="160" step="5" value="80"></div>
+   <div class="an-fila"><label for="grosor">Grosor (mm)</label><input type="number" id="grosor" min="1.6" max="5" step="0.2" value="2.4"></div>
+   <div class="an-fila"><label><input type="checkbox" id="colgador" checked> Argolla para colgar</label></div>
+   <p class="an-mini">Agujero de 3,2 mm: pasa un hilo, una cinta fina o un gancho de adorno.</p>
+  </div>
+
+  <div class="an-sec" id="secenc" hidden><h2>Encastre</h2>
+   <div class="an-seg" id="holg"><button data-h="0.1">Justo (0,1 mm)</button><button data-h="0.2" aria-pressed="true">Normal (0,2 mm)</button><button data-h="0.35">Holgado (0,35 mm)</button></div>
+   <p class="an-mini">Holgura de cada ranura. Si no entra, sube un punto; si baila, bájalo.</p>
+   <div class="an-fila"><label><input type="checkbox" id="montado"> Ver montado</label></div>
+   <p class="an-mini">Solo cambia la vista: los archivos siempre salen planos, listos para imprimir.</p>
+  </div>
+
+  <div class="an-sec"><h2>Pieza</h2>
+   <div class="an-info" id="info"></div>
+  </div>
+
+  <div class="an-sec"><h2>Descargar</h2>
+   <div class="an-btns"><button id="bstl">STL</button><button id="b3mf" class="sec">3MF por colores</button></div>
+   <div class="an-st" id="st"></div>
+  </div>
+
+  </div></div>
+  <details class="an-guia" id="guia"><summary>Consejos para imprimirlos bien</summary>
+   <h3>Material y ajustes</h3>
+   <ul>
+    <li>PLA para casi todo; PETG translúcido para copos que vayan en la ventana y dejen pasar la luz. El PLA con purpurina o seda luce mucho en adornos.</li>
+    <li>Capa de 0,2 mm, 3 perímetros y relleno del 100 %: en piezas de 2–3 mm el relleno apenas cuenta y quedan más rígidas.</li>
+    <li>Todo se imprime plano, sin soportes. Si la cama está fría o el copo es grande, añade un borde (brim) fino para que las puntas no se levanten.</li>
+   </ul>
+   <h3>Colores</h3>
+   <ul>
+    <li>«Un color» imprime todo el adorno con un solo filamento, sin pausas: el relieve y el bisel siguen marcando el dibujo con la luz. Es la opción más sencilla si tu impresora no cambia de color.</li>
+    <li>Las paletas combinan tres filamentos que casan bien entre sí. El dorado, cobre o plata lucen mucho más en PLA seda (silk), que tiene brillo metálico.</li>
+    <li>Todas las piezas planas llevan el canto superior biselado en tres escalones de 0,2 mm: captan la luz como un borde pulido y se imprimen sin soportes.</li>
+   </ul>
+   <h3>Dos colores con una sola boquilla</h3>
+   <ul>
+    <li>El relieve empieza justo en la altura que indica la ficha («cambio de color a … mm»). Añade una pausa o un cambio de filamento en esa capa del laminador.</li>
+    <li>Con impresora multicolor, abre el 3MF: cada parte (base, relieve, letras, capuchón) llega por separado para asignarle un color.</li>
+   </ul>
+   <h3>Copos de nieve</h3>
+   <ul>
+    <li>La estrella facetada tiene relieve de pirámide: cada punta con dos caras que reflejan la luz de forma distinta. Se imprime plana, sin soportes.</li>
+    <li>Los brazos más finos miden 1,2 mm, tres líneas de una boquilla de 0,4 mm. Por debajo de 50 mm de diámetro algunos detalles se juntan: mejor el estilo Estelar o Placa.</li>
+    <li>El lote de 6 sale con números seguidos: seis copos distintos que combinan entre sí.</li>
+   </ul>
+   <h3>Figuras</h3>
+   <ul>
+    <li>Base de un color y detalles en relieve de 0,6 mm encima: glaseado, bufanda, lazo, nombre. Con una sola boquilla, pausa en la altura que indica la ficha y cambia de filamento.</li>
+    <li>Las partes que van al ras (badajo, puño, sombrero, aureola, argolla) salen aparte en el 3MF: en una impresora multicolor cada una toma su color; con una sola boquilla, imprímelas del color de la base o píntalas.</li>
+    <li>El calcetín admite un nombre de hasta 10 letras en el puño; el bastón se cuelga de su propio gancho y el ángel, de la aureola.</li>
+   </ul>
+   <h3>Bola 3D</h3>
+   <ul>
+    <li>Las dos mitades se imprimen con el corte sobre la cama y la cúpula hacia arriba: cada capa apoya en la anterior y no hacen falta soportes. El nombre queda arriba, donde mejor se imprime.</li>
+    <li>Pared de 2–2,4 mm y 3–4 perímetros: la bola queda hueca, ligera y rígida.</li>
+    <li>Corta tres trozos de 9 mm de filamento de 1,75 mm, mételos en las torretas de una mitad y cierra la bola con unas gotas de cianoacrilato en el borde.</li>
+    <li>El capuchón y la argolla también vienen partidos y se pegan con la bola. En el 3MF van aparte para imprimirlos en dorado.</li>
+   </ul>
+   <h3>Piezas de encastre</h3>
+   <ul>
+    <li>Imprime primero una pareja pequeña para probar la holgura con tu filamento y tu impresora.</li>
+    <li>Encaja la pieza con la ranura arriba sobre la que tiene la ranura abajo, recta y sin forzar.</li>
+   </ul>
+   <h3>Seguridad</h3>
+   <ul>
+    <li>Son adornos, no juguetes: las piezas pequeñas y las puntas no son para niños menores de 3 años.</li>
+    <li>El PLA se deforma por encima de unos 55 °C: no los pongas junto a bombillas calientes ni velas.</li>
+   </ul>
+  </details>
+  <p class="an-pie">Peso orientativo: volumen del modelo × 1,24 g/cm³ (PLA). Los copos se generan con simetría de 6 brazos, como los cristales de hielo reales.</p>
+ </aside>
+ <main class="an-vista" id="vista">
+  <div class="an-titulo"><b id="tnom"></b><i id="tdet"></i></div>
+ </main>
+</div>
+
+<script src="archivos.js"></script>
+<script type="module">
+const CDN="https://cdn.jsdelivr.net/npm/",V3="three@0.187.0",VM="manifold-3d@4.0.0";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const st=(t,e)=>{const x=$("#st");x.textContent=t||"";x.className="an-st"+(e?" err":"");};
+const nf=(x,d=0)=>(+x).toLocaleString("es-ES",{maximumFractionDigits:d,minimumFractionDigits:d});
+// paletas de diseño: cada pieza usa papeles (principal, contraste, metal…), no colores sueltos
+const PAL={
+ clasico:{n:"Clásico",d:"Rojo arándano, crema y oro: la Navidad de siempre.",fil:"PLA rojo, PLA crema o blanco hueso y PLA seda dorado",principal:"#9E1B2F",contraste:"#F3EBDD",metal:"#D4A44C",copo:"#F3EBDD",copoRel:"#D4A44C",arbol:"#1E5638"},
+ nordico:{n:"Nórdico",d:"Lino, rojo apagado y cobre: sencillo y cálido.",fil:"PLA blanco hueso, PLA rojo mate y PLA seda cobre",principal:"#B03A3E",contraste:"#EFE8DA",metal:"#B87A4B",copo:"#EFE8DA",copoRel:"#B03A3E",arbol:"#2F5B4F"},
+ hielo:{n:"Hielo",d:"Azul glaciar, blanco y plata: invierno luminoso.",fil:"PLA azul claro, PLA blanco y PLA seda plata",principal:"#3E77A8",contraste:"#F4F8FC",metal:"#C4CCD8",copo:"#D3E8F7",copoRel:"#F4F8FC",arbol:"#5C8FAD"},
+ dorado:{n:"Blanco y oro",d:"Marfil con detalles dorados: elegante y luminoso.",fil:"PLA marfil y PLA seda dorado",principal:"#F2ECE0",contraste:"#C99A40",metal:"#D4A44C",copo:"#F2ECE0",copoRel:"#D4A44C",arbol:"#F2ECE0"},
+ noche:{n:"Noche",d:"Azul medianoche, oro y crema: sobrio y festivo.",fil:"PLA azul marino, PLA seda dorado y PLA crema",principal:"#1F2C52",contraste:"#EADFC8",metal:"#E0B04F",copo:"#EADFC8",copoRel:"#E0B04F",arbol:"#1B3A33"}};
+// «Un color»: todo el adorno en un solo filamento; el relieve y el bisel dan el dibujo con la luz
+const MONO=[{k:"blanco",n:"Blanco",c:"#F2EEE6"},{k:"rojo",n:"Rojo",c:"#A3202F"},{k:"verde",n:"Verde",c:"#1F5A3B"},{k:"oro",n:"Dorado seda",c:"#D4A44C",met:true},{k:"plata",n:"Plata seda",c:"#C4CCD8",met:true}];
+PAL.mono={n:"Un color",d:"Todo en un solo filamento, sin pausas ni cambios: el relieve y el bisel dibujan el adorno con la luz.",fil:"un solo PLA del color que elijas",mono:true};
+const FIJO={jengibre:"#A8642E",glaseado:"#FFF6EA",nieve:"#F4F6F9",sombrero:"#23262D",zanahoria:"#E8742A"};
+let C=PAL.clasico,FX=null;
+const PLA=1.24,MIN_TRAZO=1.2,CAMA=220,REL=.6;
+const S={monocolor:"blanco",paleta:"clasico",deco3d:"franjas",bolitas:true,b3mont:true,figura:"campana",nomfig:"Pablo",modo:"copo",estilo:"dendrita",semilla:2026,lote:false,brillo:true,puntas:5,estiloe:"facetada",enc3d:false,nombre:"Lucía",deco:"bandas",pisos:4,estrellaarb:true,tam:80,grosor:2.4,colgador:true,holg:.2,montado:false};
+// ================= librerías =================
+const [T,oc,mm,BU]=await Promise.all([import(CDN+V3+"/+esm"),import(CDN+V3+"/examples/jsm/controls/OrbitControls.js/+esm"),import(CDN+VM+"/manifold.js"),import(CDN+V3+"/examples/jsm/utils/BufferGeometryUtils.js/+esm")]);
+const W=await mm.default({locateFile:()=>CDN+VM+"/manifold.wasm"}); W.setup(); const MF=W.Manifold,CS=W.CrossSection;
+let vivos=[]; const reg=x=>{if(Array.isArray(x))x.forEach(reg);else if(x&&x.delete)vivos.push(x);return x;};
+const envolver=(o,ns)=>ns.forEach(n=>{const f=o[n];if(typeof f==="function")o[n]=function(...a){return reg(f.apply(this,a));};});
+{const c=MF.cube([1,1,1]),q=new CS([[[0,0],[1,0],[0,1]]],"Positive");
+ envolver(Object.getPrototypeOf(c),["translate","rotate","scale","mirror","add","subtract","intersect","warp","refineToLength","transform"]);
+ envolver(Object.getPrototypeOf(q),["translate","extrude","revolve","add","subtract","intersect","mirror","scale","rotate","offset"]); c.delete(); q.delete();}
+envolver(MF,["cube","sphere","cylinder","union","hull"]); envolver(CS,["union","circle","square"]);
+const limpiar=()=>{for(const x of vivos){try{x.delete();}catch(e){}}vivos=[];};
+const unir=L=>{L=L.filter(m=>m&&!m.isEmpty());return L.length?(L.length>1?MF.union(L):L[0]):null;};
+const poly=p=>{let a=0;for(let i=0,j=p.length-1;i<p.length;j=i++)a+=(p[j][0]-p[i][0])*(p[j][1]+p[i][1]);return reg(new CS([a<0?p.slice().reverse():p],"Positive"));};
+
+// ================= texto =================
+let fuente=null;
+async function cargarFuente(){ if(fuente) return fuente;
+  const [{default:ot},buf]=await Promise.all([import(CDN+"opentype.js@1.3.4/dist/opentype.module.js"),
+    fetch(CDN+"@fontsource/inter@5.2.8/files/inter-latin-700-normal.woff").then(r=>r.arrayBuffer())]);
+  return fuente=ot.parse(buf); }
+async function texto(txt,size,centrar=true){ // CrossSection centrada en el origen (o con la línea base en y = 0)
+  await cargarFuente();const p=fuente.getPath(txt,0,0,size),polys=[];let cur=null,x0=0,y0=0;const ad=(x,y)=>cur.push([x,-y]);
+  for(const c of p.commands){
+    if(c.type==="M"){cur=[];polys.push(cur);ad(c.x,c.y);x0=c.x;y0=c.y;}
+    else if(c.type==="L"){ad(c.x,c.y);x0=c.x;y0=c.y;}
+    else if(c.type==="Q"){for(let i=1;i<=6;i++){const t=i/6,u=1-t;ad(u*u*x0+2*u*t*c.x1+t*t*c.x,u*u*y0+2*u*t*c.y1+t*t*c.y);}x0=c.x;y0=c.y;}
+    else if(c.type==="C"){for(let i=1;i<=8;i++){const t=i/8,u=1-t;ad(u*u*u*x0+3*u*u*t*c.x1+3*u*t*t*c.x2+t*t*t*c.x,u*u*u*y0+3*u*u*t*c.y1+3*u*t*t*c.y2+t*t*t*c.y);}x0=c.x;y0=c.y;}}
+  const ok=polys.filter(q=>q.length>2);if(!ok.length)return null;
+  const area=q=>{let s=0;for(let i=0,j=q.length-1;i<q.length;j=i++)s+=(q[j][0]-q[i][0])*(q[j][1]+q[i][1]);return s/2;};
+  if(ok.reduce((s,q)=>s+area(q),0)<0) ok.forEach(q=>q.reverse());
+  const c=reg(new CS(ok,"Positive"));if(c.isEmpty())return null;const b=c.bounds();if(!centrar)return c;
+  return c.translate([-(b.min[0]+b.max[0])/2,-(b.min[1]+b.max[1])/2]);}
+
+// ================= geometría 2D =================
+// bisel en el borde superior: tres escalones de 0,2 mm, imprimibles sin soporte y con brillo en el canto
+function bis(cs,h,z=0,b=.6,n=3){b=Math.min(b,Math.max(0,h-.8));if(b<=0)return cs.extrude(h).translate([0,0,z]);
+  const L=[cs.extrude(h-b)];for(let i=1;i<=n;i++){const o=cs.offset(-b*i/n,"Round");if(!o.isEmpty())L.push(o.extrude(b/n).translate([0,0,h-b+(i-1)*b/n]));}
+  return MF.union(L).translate([0,0,z]);}
+const rect=(x0,y0,x1,y1)=>poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]]);
+const circ=(r,x=0,y=0,n=40)=>CS.circle(r,n).translate([x,y]);
+function trazo(x1,y1,x2,y2,w){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1e-6,nx=-dy/L*w/2,ny=dx/L*w/2;
+  return CS.union([poly([[x1+nx,y1+ny],[x2+nx,y2+ny],[x2-nx,y2-ny],[x1-nx,y1-ny]]),circ(w/2,x1,y1,24),circ(w/2,x2,y2,24)]);}
+const hexa=(r,x=0,y=0,rot=0)=>poly([...Array(6)].map((_,i)=>{const a=(rot+i*60)*Math.PI/180;return [x+r*Math.cos(a),y+r*Math.sin(a)];}));
+function azar(seed){let a=seed>>>0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const suave=(c,k)=>c.offset(-k,"Round").offset(k,"Round"); // quita lo más fino que 2k y redondea puntas
+const RO=3.2,RI=1.6; // argolla: agujero de 3,2 mm
+const argolla=(x,y)=>circ(RO,x,y,48).subtract(circ(RI,x,y,48));
+function conArgolla(c,solape=1.2){const b=c.bounds();return c.add(argolla(0,b.max[1]+RO-solape));}
+
+// ---- copo de nieve: un medio brazo en la cuña de 30°, reflejado y repetido 6 veces ----
+function copo(D,seed,estilo){
+  const R=D/2,r=azar(seed*7919+13),u=(a,b)=>a+(b-a)*r(),wA=Math.max(1.6,R*.075),wB=Math.max(MIN_TRAZO,wA*.72),wC=MIN_TRAZO,Ra=R-wA/2,Rm=R-wB/2;
+  const S60=Math.sin(Math.PI/3),medio=[trazo(0,0,Ra,0,wA)];
+  // largo máximo de una rama a 60° que nace en x: no sale del círculo ni cruza la bisectriz con el brazo vecino
+  const lmax=x=>Math.max(0,Math.min(.8*x-wB,(-x+Math.sqrt(Math.max(0,4*Rm*Rm-3*x*x)))/2));
+  const rama=(x,L,w,ramitas)=>{if(L<w*1.5)return;const ex=x+L/2,ey=L*S60;medio.push(trazo(x,0,ex,ey,w));
+    if(ramitas&&L>R*.22){const q=u(.35,.6),px=x+q*L/2,py=q*L*S60,m=Math.min((1-q)*L*u(.45,.75),Math.sqrt(Math.max(0,Rm*Rm-py*py))-px);
+      if(m>wC*2)medio.push(trazo(px,py,px+m,py,wC));}};
+  if(estilo==="dendrita"){
+    const n=2+Math.floor(r()*3),forma=u(.55,1);
+    for(let i=0;i<n;i++){const p=.2+(i+.5)*(.66/n)+u(-.03,.03),x=p*Ra,k=forma*(i===n-1?u(.5,.8):u(.6,1));rama(x,lmax(x)*k,wB,r()<.75);}
+    if(r()<.5){const x=Ra*u(.9,.95);rama(x,lmax(x)*.9,wC,false);}
+  }else if(estilo==="estelar"){
+    const x=Ra*u(.55,.7);rama(x,lmax(x)*u(.55,.85),wB,false);
+    if(r()<.5){const x2=Ra*u(.3,.4);rama(x2,lmax(x2)*u(.5,.8),wC,false);}
+    const tip=r();if(tip<.5)medio.push(hexa(wA*u(1.4,1.9),Ra-wA,0,30).intersect(rect(0,0,R,R)));
+    else{const x3=Ra*.86;rama(x3,Math.min(lmax(x3),R*.16),wC,false);}
+  }else{ // placa: hexágono central calado y brazos cortos
+    const Rc=R*u(.34,.44),bw=Math.max(MIN_TRAZO,wA*.8);
+    medio.push(hexa(Rc,0,0,0).subtract(hexa(Rc-bw/S60,0,0,0)).intersect(rect(0,0,R,R)));
+    const ri=Rc*u(.4,.55);medio.push(hexa(ri,0,0,30).subtract(hexa(Math.max(0,ri-bw/S60),0,0,30)).intersect(rect(0,0,R,R)));
+    const x=Rc+(Ra-Rc)*u(.35,.55);rama(x,lmax(x)*u(.45,.7),wB,false);
+  }
+  const mitad=CS.union(medio).intersect(rect(-1,0,R+1,R+1)),brazo=mitad.add(mitad.mirror([0,1]));
+  let c=CS.union([...Array(6)].map((_,k)=>brazo.rotate(60*k)));
+  const rc=Math.max(wA*1.4,R*(estilo==="placa"?.12:u(.1,.16)));
+  let centro=hexa(rc,0,0,0);if(rc>4.5&&estilo!=="placa")centro=centro.subtract(hexa(rc*.42,0,0,30));
+  return c.add(centro).rotate(90); // un brazo hacia arriba, para la argolla
+}
+
+// ---- estrella ----
+function estrellaCS(n,R,k){const P=[];for(let i=0;i<2*n;i++){const a=Math.PI/2+i*Math.PI/n,rr=i%2?R*k:R;P.push([rr*Math.cos(a),rr*Math.sin(a)]);}return poly(P);}
+const KEST={5:.42,6:.55,8:.6};
+function estrellaFacetada(R,n,e){const k=KEST[n],hc=R*.2,P=i=>{const a=Math.PI/2+i*Math.PI/n,r=i%2?R*k:R;return [r*Math.cos(a),r*Math.sin(a)];},L=[];
+  for(let i=0;i<n;i++){const pt=P(2*i),q1=P(2*i-1),q2=P(2*i+1),pts=[];for(const z of [0,e])for(const [x,y] of [pt,q1,q2])pts.push([x,y,z]);pts.push([0,0,0],[0,0,e+hc]);L.push(MF.hull(pts));}
+  return MF.union(L);}
+function estrella(R,n,estilo){let s=suave(estrellaCS(n,R,KEST[n]),Math.max(.5,R*.025));const w=Math.max(2.4,R*.13);
+  if(estilo==="calada")s=s.subtract(suave(estrellaCS(n,R*KEST[n]*.62,KEST[n]),.4));
+  else if(estilo==="contorno")s=s.subtract(s.offset(-w,"Round"));
+  return s;}
+
+// ---- árbol ----
+function arbol(H,pisos,conEstrella){
+  const Hs=conEstrella?H*.1:0,Ht=H-Hs*1.6,W=H*.72,tw=Math.max(H*.14,S.grosor+S.holg+5),th=H*.11,paso=(Ht-th)/(pisos+.6),L=[rect(-tw/2,0,tw/2,th+2)];
+  for(let i=0;i<pisos;i++){const y0=th+i*paso,b=W*(1-i/(pisos+.4))/2,top=y0+paso*1.6;L.push(poly([[-b,y0],[b,y0],[0,Math.min(top,Ht)]]));}
+  let c=suave(CS.union(L),.5);
+  if(conEstrella){const e=suave(estrellaCS(5,Hs,.45),.4).translate([0,H-Hs]);arbol.est=e.add(rect(-H,H-Hs*.3,H,H*2));c=c.add(e).add(rect(-1.2,Ht-4,1.2,H-Hs));}
+  arbol.Ht=Ht;return c;}
+
+// ---- figuras: siluetas planas con detalles en relieve de otro color ----
+// devuelve {base:[{cs,name,color}], rel:[{cs,name,color}], argolla:bool}; alto total ≈ H, base en y = 0
+const elipse=(rx,ry,x=0,y=0,rot=0)=>circ(1,0,0,64).scale([rx,ry]).rotate(rot).translate([x,y]);
+function linea(P,w){return CS.union(P.slice(1).map((q,i)=>trazo(P[i][0],P[i][1],q[0],q[1],w)));}
+async function figura(tipo,H){const L=Math.max(MIN_TRAZO,H*.025),B=[],R=[];let argolla=true;
+  if(tipo==="campana"){
+    const P=[];for(let i=0;i<=24;i++){const t=i/24;P.push([H*(.3*Math.pow(1-t,2.2)+.12),H*(.1+.66*t)]);}
+    const cuerpo=suave(CS.union([poly([...P,...P.slice().reverse().map(([x,y])=>[-x,y])]),circ(H*.13,0,H*.76,64),suave(rect(-H*.45,H*.06,H*.45,H*.13),H*.025)]),.6);
+    const badajo=circ(H*.075,0,H*.05,48).subtract(cuerpo);
+    B.push({cs:cuerpo,name:"Campana",color:C.metal},{cs:badajo,name:"Badajo",color:C.metal});
+    R.push({cs:CS.union([rect(-H,H*.17,H,H*.23),circ(H*.065,-H*.075,H*.72,48),circ(H*.065,H*.075,H*.72,48),circ(H*.04,0,H*.72,32)]),name:"Lazo y franja",color:C.principal===C.metal?C.contraste:C.principal});
+  }else if(tipo==="jengibre"){
+    const cuerpo=suave(CS.union([circ(H*.17,0,H*.8,64),suave(rect(-H*.17,H*.32,H*.17,H*.67),H*.06),
+      trazo(-H*.12,H*.6,-H*.36,H*.49,H*.16),trazo(H*.12,H*.6,H*.36,H*.49,H*.16),trazo(-H*.08,H*.38,-H*.19,H*.08,H*.18),trazo(H*.08,H*.38,H*.19,H*.08,H*.18)]),.8);
+    B.push({cs:cuerpo,name:"Galleta",color:FX.jengibre});
+    const cruz=(x1,y1,x2,y2,f,w)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l*w/2,ny=dx/l*w/2,cx=x1+dx*f,cy=y1+dy*f;return trazo(cx-nx,cy-ny,cx+nx,cy+ny,L);};
+    const glas=[circ(H*.025,-H*.06,H*.84,24),circ(H*.025,H*.06,H*.84,24),
+      linea([...Array(9)].map((_,i)=>{const a=(205+i*130/8)*Math.PI/180;return [H*.085*Math.cos(a),H*.8+H*.085*Math.sin(a)];}),L),
+      circ(H*.03,0,H*.58,24),circ(H*.03,0,H*.49,24),circ(H*.03,0,H*.4,24)];
+    for(const sx of [-1,1]){glas.push(cruz(sx*H*.12,H*.6,sx*H*.36,H*.49,.72,H*.12),cruz(sx*H*.12,H*.6,sx*H*.36,H*.49,.86,H*.12),
+      cruz(sx*H*.08,H*.38,sx*H*.19,H*.08,.72,H*.13),cruz(sx*H*.08,H*.38,sx*H*.19,H*.08,.86,H*.13));}
+    R.push({cs:CS.union(glas),name:"Glaseado",color:FX.glaseado});
+  }else if(tipo==="calcetin"){
+    const W=H*.36,media=suave(CS.union([rect(-W/2,H*.24,W/2,H*.84),trazo(0,H*.24,H*.3,H*.17,W)]),.8),puno=suave(rect(-W/2-H*.04,H*.8,W/2+H*.04,H),H*.03);
+    B.push({cs:media.subtract(puno),name:"Calcetín",color:C.principal},{cs:puno,name:"Puño",color:C.contraste});
+    R.push({cs:CS.union([circ(W*.62,H*.3+W*.42,H*.17,48),circ(W*.5,-W*.5,H*.06,48)]).intersect(media.subtract(puno)),name:"Talón y puntera",color:C.contraste});
+    const nom=(S.nomfig||"").trim();if(nom){const t0=await texto(nom.toUpperCase(),10);if(t0){const b=t0.bounds(),k=Math.min((W+H*.08)*.82/(b.max[0]-b.min[0]),H*.2*.6/(b.max[1]-b.min[1]));
+      R.push({cs:t0.scale([k,k]).translate([0,H*.9]),name:"Nombre",color:C.principal,sobre:"Puño"});}}
+  }else if(tipo==="muneco"){
+    const h=H/1.12,cuerpo=CS.union([circ(h*.24,0,h*.24,96),circ(h*.17,0,h*.6,96),circ(h*.12,0,h*.83,64)]);
+    const sombrero=CS.union([suave(rect(-h*.16,h*.91,h*.16,h*.95),.5),suave(rect(-h*.095,h*.94,h*.095,h*1.12),.8)]).subtract(cuerpo);
+    B.push({cs:cuerpo,name:"Muñeco",color:FX.nieve},{cs:sombrero,name:"Sombrero",color:FX.sombrero});
+    R.push({cs:CS.union([circ(h*.022,-h*.045,h*.86,24),circ(h*.022,h*.045,h*.86,24),circ(h*.025,0,h*.64,24),circ(h*.025,0,h*.55,24),circ(h*.03,0,h*.3,24),circ(h*.03,0,h*.18,24)]),name:"Ojos y botones",color:FX.sombrero},
+      {cs:poly([[h*.015,h*.82],[h*.015,h*.79],[h*.14,h*.8]]),name:"Nariz",color:FX.zanahoria},
+      {cs:CS.union([rect(-h*.2,h*.705,h*.2,h*.755),suave(rect(h*.04,h*.57,h*.1,h*.74),.4)]),name:"Bufanda",color:C.principal===C.copo?C.metal:C.principal});
+  }else if(tipo==="baston"){
+    const w=Math.max(4,H*.14),r=H*.19,yc=H-r-w/2,arco=[...Array(25)].map((_,i)=>{const a=i/24*Math.PI;return [r*Math.cos(a),yc+r*Math.sin(a)];});
+    const baston=CS.union([trazo(r,w/2,r,yc,w),linea(arco,w)]);
+    B.push({cs:baston,name:"Bastón",color:C.contraste});
+    const fr=[];for(let k=-10;k<=14;k++)fr.push(rect(-w*.35,0,w*.35,H*3).rotate(-35).translate([k*w*1.7-H*.4,-H*.2]));
+    R.push({cs:CS.union(fr),name:"Rayas",color:C.principal});argolla=false; // se cuelga del gancho
+  }else{ // ángel: la aureola hace de argolla
+    const cab=circ(H*.11,0,H*.73,64),tunica=suave(poly([[-H*.3,0],[H*.3,0],[H*.09,H*.64],[-H*.09,H*.64]]),H*.03);
+    const alas=CS.union([elipse(H*.13,H*.24,-H*.17,H*.5,25),elipse(H*.13,H*.24,H*.17,H*.5,-25)]);
+    const ry=Math.max(H*.055,RI+L+.4),aure=elipse(H*.12,ry,0,H*.84+ry-.8).subtract(elipse(H*.12-L-.4,ry-L-.4,0,H*.84+ry-.8));
+    B.push({cs:CS.union([tunica,cab,alas]),name:"Ángel",color:C.principal===C.copo?C.principal:C.contraste},{cs:aure.subtract(cab),name:"Aureola",color:C.metal});
+    R.push({cs:CS.union([rect(-H,H*.05,H,H*.09),rect(-H*.02,H*.1,H*.02,H*.55)]).intersect(tunica),name:"Bordado",color:C.metal},{cs:alas.subtract(alas.offset(-L,"Round")).subtract(tunica).subtract(cab),name:"Contorno de las alas",color:C.metal});argolla=false;}
+  return {base:B,rel:R,argolla};}
+
+// ---- bola 3D: esfera hueca partida en dos mitades (delantera con el nombre y trasera) ----
+const envolverEsfera=(cs,R,h,lam0=0)=>cs.extrude(h+.6).translate([lam0*R,0,-.6]).refineToLength(.5).warp(v=>{const lam=v[0]/R,phi=v[1]/R,rho=R+v[2];v[0]=rho*Math.cos(phi)*Math.sin(lam);v[1]=-rho*Math.cos(phi)*Math.cos(lam);v[2]=rho*Math.sin(phi);});
+async function bola3d(D,pared,nom){
+  const R=D/2,SG=Math.max(96,Math.round(D*1.6)),avisos=[];
+  let casco=MF.sphere(R,SG).subtract(MF.sphere(R-pared,SG));
+  // tres torretas con agujero para pasadores de filamento de 1,75 mm, en el plano de corte (y = 0)
+  const rb=R-pared-2.2,angs=[30,150,270].map(a=>a*Math.PI/180),dentro=MF.sphere(R-.3,SG);
+  for(const a of angs){const x=rb*Math.cos(a),z=rb*Math.sin(a);
+    casco=casco.add(MF.cylinder(12,2.6,2.6,32,true).rotate([90,0,0]).translate([x,0,z]).intersect(dentro)).subtract(MF.cylinder(10,1,1,24,true).rotate([90,0,0]).translate([x,0,z]));}
+  // capuchón y argolla arriba (z+), partidos también por el plano y = 0
+  const rc=R*.27,z0=R*Math.cos(Math.asin(rc/R))-1,hc=Math.max(5,R*.2),solido=MF.sphere(R,SG);
+  const anillo=CS.circle(RO,48).subtract(CS.circle(RI,48)).extrude(3).translate([0,0,-1.5]).rotate([90,0,0]).translate([0,0,z0+hc+RO-1.2]);
+  let cap=MF.cylinder(hc,rc,rc*.92,64,false).translate([0,0,z0]).add(MF.cylinder(1.2,rc+.6,rc+.6,64,false).translate([0,0,z0+.4])).add(anillo).subtract(solido);
+  // nombre envuelto sobre la esfera, centrado en el polo delantero (y = −R)
+  let letras=null;
+  if(nom){const t0=await texto(nom,10);if(t0){const b=t0.bounds(),k=Math.min(R*1.65/(b.max[0]-b.min[0]),R*.45/(b.max[1]-b.min[1])),cs=t0.scale([k,k]);
+    const capA=7.27*k;if(capA*.2<MIN_TRAZO-1e-6)avisos.push(`Las letras quedan de ${nf(capA,1)} mm de alto: sus trazos rozan el mínimo imprimible. Agranda la bola o acorta el nombre.`);
+    letras=envolverEsfera(cs,R,.8).subtract(solido);bola3d.altoNom=(b.max[1]-b.min[1])*k;}}
+  // decoración: franjas doradas por encima y por debajo del nombre, o copos alrededor
+  const deco=[];
+  if(S.deco3d==="franjas"){const ph=Math.min(.62,((bola3d.altoNom||R*.3)/2)/R+.16),w=Math.max(1.8,R*.055),cap_=(z1,z2)=>MF.cube([4*R,4*R,z2-z1]).translate([-2*R,-2*R,z1]);
+    const capa=MF.sphere(R+.8,SG).subtract(solido);for(const sg of [1,-1]){const zc=sg*R*Math.sin(ph);deco.push(capa.intersect(cap_(zc-w/2,zc+w/2)));
+      const zp=sg*R*Math.sin(ph+(w*1.6)/R);for(let i=0;i<36;i++){const a=i/36*2*Math.PI,rr=Math.sqrt(Math.max(0,R*R-zp*zp));deco.push(MF.sphere(w*.42,16).translate([rr*Math.cos(a),rr*Math.sin(a),zp]).subtract(solido));}}}
+  else if(S.deco3d==="copos"){for(const [lam,sem] of [[Math.PI,7],[Math.PI*.58,11],[-Math.PI*.58,23]]){const cp=copo(R*.62,sem,"estelar");deco.push(envolverEsfera(cp,R,.8,lam).subtract(solido));}}
+  const decoM=deco.length?MF.union(deco):null;
+  const big=R*3,del=MF.cube([2*big,big,2*big]).translate([-big,-big,-big]),tra=MF.cube([2*big,big,2*big]).translate([-big,0,-big]);
+  const dD=decoM?decoM.intersect(del):null,dT=decoM?decoM.intersect(tra):null;
+  return {casco,cap,letras,deco:decoM,avisos,partes:{cascoD:casco.intersect(del),cascoT:casco.intersect(tra),capD:cap.intersect(del),capT:cap.intersect(tra),decoD:dD&&!dD.isEmpty()?dD:null,decoT:dT&&!dT.isEmpty()?dT:null}};}
+
+// ---- cúpula: disco de grosor t con una lente esférica encima (altura hd); devuelve la pieza y la esfera de la lente ----
+function cupula(cs,R,t,hd,seg=160){const Rs=(R*R+hd*hd)/(2*hd),zc=t+hd-Rs,cil=cs.extrude(t+hd+1);
+  const lente=MF.sphere(Rs,seg).translate([0,0,zc]);return {m:bis(cs,t).add(lente.intersect(cil).intersect(MF.cube([4*R,4*R,hd+.01]).translate([-2*R,-2*R,t]))),Rs,zc};}
+// relieve que sigue la cúpula: de la superficie a +h
+function sobreCupula(cs,cup,h,R){const cil=cs.extrude(80).translate([0,0,-1]);
+  return MF.sphere(cup.Rs+h,160).translate([0,0,cup.zc]).subtract(MF.sphere(cup.Rs-.01,160).translate([0,0,cup.zc])).intersect(cil);}
+
+// ---- encastre: A con ranura desde abajo, B con ranura desde arriba, ambas hasta la mitad ----
+function encastre(cs,csB){const t=S.grosor,sw=t+S.holg,b=cs.bounds(),ym=(b.min[1]+b.max[1])/2;
+  const A=cs.subtract(rect(-sw/2,b.min[1]-1,sw/2,ym));
+  let B=(csB||cs).subtract(rect(-sw/2,ym,sw/2,b.max[1]+1));B=suave(B,.7); // quita las astillas que quedan junto a la ranura
+  return {A,B,ym};}
+
+// ================= escena =================
+const {RoomEnvironment}=await import(CDN+V3+"/examples/jsm/environments/RoomEnvironment.js/+esm");
+const vista=$("#vista"),ren=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));vista.appendChild(ren.domElement);
+ren.toneMapping=T.NeutralToneMapping;ren.toneMappingExposure=.95;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
+const escena=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.5,5000);cam.up.set(0,0,1);
+escena.environment=new T.PMREMGenerator(ren).fromScene(new RoomEnvironment(),.04).texture;escena.environmentIntensity=.55;
+const orb=new oc.OrbitControls(cam,ren.domElement);orb.enableDamping=true;
+escena.add(new T.HemisphereLight(0xFFF4E0,0x2A2420,.55));
+const luz=new T.DirectionalLight(0xFFF1DC,1.9);luz.position.set(-160,-220,380);luz.castShadow=true;luz.shadow.mapSize.set(2048,2048);luz.shadow.radius=6;luz.shadow.bias=-.0004;escena.add(luz,luz.target);
+const l2=new T.DirectionalLight(0xBFD4FF,1.1);l2.position.set(320,260,140);escena.add(l2); // contraluz frío: recorta el canto biselado
+const suelo=new T.Mesh(new T.PlaneGeometry(4000,4000),new T.ShadowMaterial({opacity:.32}));suelo.receiveShadow=true;escena.add(suelo);
+const grupo=new T.Group();escena.add(grupo);
+const mats=new Map(),mat=c=>{const met=C.mono?C.met:c===C.metal,key=c+(met?"m":"");if(!mats.has(key)){
+  mats.set(key,new T.MeshPhysicalMaterial(met?{color:new T.Color(c),metalness:.9,roughness:.28,envMapIntensity:1.4}:{color:new T.Color(c),metalness:0,roughness:.5,clearcoat:.18,clearcoatRoughness:.45,envMapIntensity:.6}));}return mats.get(key);};
+let aspEnc=0;
+function tam(){const r=vista.getBoundingClientRect();if(!r.width||!r.height)return;ren.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();
+  if(aspEnc&&Math.abs(cam.aspect/aspEnc-1)>.08&&grupo.children.length)encuadrar();}
+new ResizeObserver(tam).observe(vista);tam();(function bucle(){orb.update();ren.render(escena,cam);requestAnimationFrame(bucle);})();
+function encuadrar(){const b=new T.Box3().setFromObject(grupo),s=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3()),r=Math.max(s.x,s.y,s.z,20);
+  orb.target.copy(c);cam.up.set(0,0,1);const sc=luz.shadow.camera;sc.left=sc.bottom=-r*1.4;sc.right=sc.top=r*1.4;sc.near=1;sc.far=r*8;sc.updateProjectionMatrix();
+  luz.target.position.copy(c);luz.position.set(c.x-r*1.6,c.y-r*2.2,c.z+r*3.6);
+  if(S.modo==="bola3d"&&S.b3mont)cam.position.set(c.x+r*.4,c.y-r*2.3,c.z+r*.6);else if(S.montado&&enEncastre())cam.position.set(c.x+r*1.4,c.y-r*1.75,c.z+r*.8);else cam.position.set(c.x,c.y-r*1.15,c.z+r*1.85);
+  const k=Math.max(1,1.2/Math.max(cam.aspect,.3));if(k>1)cam.position.sub(c).multiplyScalar(k).add(c);
+  aspEnc=cam.aspect;cam.lookAt(orb.target);orb.update();}
+const caja3=P=>{let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(const {m} of P){const b=m.boundingBox();for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],b.min[i]);mx[i]=Math.max(mx[i],b.max[i]);}}return {mn,mx};};
+const enEncastre=()=>S.modo==="arbol"||(S.modo==="estrella"&&S.enc3d);
+
+// ================= cálculo =================
+let piezas=[],volTot=0;
+const ext=(cs,h,z=0)=>cs.extrude(h).translate([0,0,z]);
+function repartir(L,gap=6){ // coloca piezas 2D en fila, centradas
+  const bs=L.map(c=>c.bounds()),ws=bs.map(b=>b.max[0]-b.min[0]),tot=ws.reduce((a,b)=>a+b,0)+gap*(L.length-1);let x=-tot/2;
+  return L.map((c,i)=>{const b=bs[i],o=c.translate([x-b.min[0],-(b.min[1]+b.max[1])/2]);x+=ws[i]+gap;return o;});}
+async function calcular(){
+  C=PAL[S.paleta];if(C.mono){const m=MONO.find(x=>x.k===S.monocolor);C={...C,principal:m.c,contraste:m.c,metal:m.c,copo:m.c,copoRel:m.c,arbol:m.c,met:!!m.met};}
+  FX=C.mono?Object.fromEntries(Object.keys(FIJO).map(k=>[k,C.principal])):FIJO;const t=S.grosor,D=S.tam,avisos=[];let P=[],V=null,tit="",det="",cambio=null;
+  if(S.modo==="copo"){
+    const n=S.lote?6:1,lista=[];
+    for(let i=0;i<n;i++){let c=copo(D,S.semilla+i,S.estilo);if(S.colgador)c=conArgolla(c);lista.push(c);}
+    let pos=lista;
+    if(n>1){const fila=(a)=>repartir(a);const f1=fila(lista.slice(0,3)),f2=fila(lista.slice(3));const h=Math.max(...lista.map(c=>{const b=c.bounds();return b.max[1]-b.min[1];}))+6;
+      pos=[...f1.map(c=>c.translate([0,h/2])),...f2.map(c=>c.translate([0,-h/2]))];}
+    pos.forEach((c,i)=>{const nom=n>1?` nº ${S.semilla+i}`:"";P.push({m:bis(c,t),name:"Copo"+nom,color:C.copo});
+      if(S.brillo){const top=suave(c.offset(-.75,"Round"),.3);if(!top.isEmpty())P.push({m:bis(top,REL,t,.4,2),name:"Relieve"+nom,color:C.copoRel});}});
+    if(S.brillo)cambio=t;
+    tit=n>1?"6 copos de nieve":"Copo de nieve nº "+S.semilla;det=`${{dendrita:"dendrita",estelar:"estelar",placa:"placa"}[S.estilo]} · Ø ${nf(D)} mm`+(n>1?` · nº ${S.semilla} a ${S.semilla+5}`:"");
+    if(D<50&&S.estilo==="dendrita")avisos.push("Por debajo de 50 mm las ramas de una dendrita quedan muy juntas: el estilo Estelar o Placa se imprime más limpio.");
+  }else if(S.modo==="estrella"){
+    const n=+S.puntas,est=S.enc3d&&S.estiloe==="facetada"?"maciza":S.estiloe;
+    tit=`Estrella de ${n} puntas`;det=`${est} · Ø ${nf(D)} mm`;
+    if(est==="facetada"){const e=Math.max(1.2,t*.5),m=estrellaFacetada(D/2,n,e);P=[{m,name:"Estrella",color:C.metal}];
+      if(S.colgador){const s2=estrellaCS(n,D/2,KEST[n]),b=s2.bounds();P.push({m:ext(argolla(0,b.max[1]+RO-2.4).subtract(s2),Math.min(2.4,e+1)),name:"Argolla",color:C.metal});}
+      det+=` · ${nf(e+D/2*.2,1)} mm en el centro`;}
+    else{const s=estrella(D/2,n,est);
+    if(S.enc3d){montar.y0=s.bounds().min[1];const {A,B}=encastre(s),a=S.colgador?conArgolla(A,2.2):A,[a2,b2]=repartir([a,B]);
+      P=[{m:bis(a2,t),name:"Estrella A (ranura abajo)",color:C.metal},{m:bis(b2,t),name:"Estrella B (ranura arriba)",color:C.metal}];
+      V=montar([{m:bis(a,t),color:C.metal}],[{m:bis(B,t),color:C.metal}]);tit+=" 3D de encastre";
+      if(S.estiloe==="facetada")avisos.push("La estrella facetada no admite encastre: se usa la versión maciza.");}
+    else P=[{m:bis(S.colgador?conArgolla(s,2.2):s,t),name:"Estrella",color:C.metal}];}
+  }else if(S.modo==="bola"){
+    const R=D/2,cw=R*.4,ch=R*.2,y0=R*.9,hd=Math.max(2,R*.14);
+    const cuerpo=circ(R,0,0,160),cup=cupula(cuerpo,R,t,hd),cap=suave(rect(-cw/2,y0,cw/2,y0+ch),.8).add(suave(rect(-cw/2-1,y0+ch*.5,cw/2+1,y0+ch*.78),.4));
+    let capP=cap;if(S.colgador)capP=cap.add(argolla(0,y0+ch+RO-1.2));
+    P=[{m:cup.m,name:"Medallón",color:C.principal},{m:bis(capP.subtract(cuerpo),t+1.2),name:"Capuchón",color:C.metal}];
+    const nom=(S.nombre||"").trim(),dentro=cuerpo.offset(-1.5,"Round");
+    if(nom){const t0=await texto(nom,10);if(t0){const b=t0.bounds(),bw=b.max[0]-b.min[0],bh=b.max[1]-b.min[1],k=Math.min(R*1.45/bw,R*.46/bh),letras=t0.scale([k,k]);
+      P.push({m:sobreCupula(letras,cup,.8,R),name:"Letras",color:C.contraste});const cap_=7.27*k;
+      if(cap_*.2<MIN_TRAZO-1e-6)avisos.push(`Con este diámetro las letras quedan de ${nf(cap_,1)} mm de alto y sus trazos rozan el mínimo imprimible: agranda el medallón o acorta el nombre.`);
+      if(S.deco==="bandas"){const yb=Math.min(R*.62,bh*k/2+R*.14),hb=Math.max(MIN_TRAZO*1.5,R*.06),pts=[];for(let i=-6;i<=6;i++)pts.push(circ(hb*.42,i*R*.15,yb+hb*2.1,24),circ(hb*.42,i*R*.15,-yb-hb*2.1,24));
+        P.push({m:sobreCupula(CS.union([rect(-R,yb,R,yb+hb),rect(-R,-yb-hb,R,-yb),...pts]).intersect(dentro),cup,.8,R),name:"Bandas",color:C.metal});}}}
+    tit="Medallón con nombre";if(!C.mono)avisos.push("Las letras siguen la curva del medallón: para hacerlas de otro color hace falta una impresora multicolor (o pintarlas a pincel).");det=(nom?`«${nom}» · `:"")+`Ø ${nf(D)} mm · abombado`;
+  }else if(S.modo==="bola3d"){
+    const nom=(S.nombre||"").trim(),pared=Math.min(Math.max(t,1.6),3);bola3d.altoNom=0;const B=await bola3d(D,pared,nom),{cascoD,cascoT,capD,capT,decoD,decoT}=B.partes;avisos.push(...B.avisos);
+    if(t>3)avisos.push("La pared de la bola se limita a 3 mm.");
+    // a la cama: cada mitad con el corte abajo y la cúpula arriba
+    const dD=m=>m.rotate([-90,0,0]),dT=m=>m.rotate([90,0,0]),sep=D/2+4;
+    const cDeco=S.deco3d==="franjas"?C.metal:C.contraste;
+    P=[{m:dD(cascoD).translate([-sep,0,0]),name:"Mitad delantera",color:C.principal},{m:dD(capD).translate([-sep,0,0]),name:"Capuchón delantero",color:C.metal},
+       {m:dT(cascoT).translate([sep,0,0]),name:"Mitad trasera",color:C.principal},{m:dT(capT).translate([sep,0,0]),name:"Capuchón trasero",color:C.metal}];
+    if(B.letras)P.push({m:dD(B.letras).translate([-sep,0,0]),name:"Letras",color:C.contraste});
+    if(decoD)P.push({m:dD(decoD).translate([-sep,0,0]),name:"Decoración delantera",color:cDeco});if(decoT)P.push({m:dT(decoT).translate([sep,0,0]),name:"Decoración trasera",color:cDeco});
+    V=[{m:B.casco,color:C.principal},{m:B.cap,color:C.metal},...(B.letras?[{m:B.letras,color:C.contraste}]:[]),...(B.deco?[{m:B.deco,color:cDeco}]:[])];
+    const hz=V.reduce((z,o)=>Math.min(z,o.m.boundingBox().min[2]),0);V=V.map(o=>({...o,m:o.m.translate([0,0,-hz])}));
+    tit="Bola 3D con nombre";det=(nom?`«${nom}» · `:"")+`Ø ${nf(D)} mm · pared ${nf(pared,1)} mm · 2 mitades`;
+    if(D<50)avisos.push("Por debajo de 50 mm el nombre queda muy pequeño sobre la esfera: mejor 60–80 mm.");
+  }else if(S.modo==="figura"){
+    const F=await figura(S.figura,D),todo=CS.union(F.base.map(b=>b.cs)),dentro=todo.offset(-.8,"Round");
+    for(const b of F.base)P.push({m:bis(b.cs,t),name:b.name,color:b.color});
+    if(S.colgador&&F.argolla){const tb=todo.bounds();P.push({m:bis(argolla(0,tb.max[1]+RO-1.2).subtract(todo),t),name:"Argolla",color:C.metal});}
+    for(const r of F.rel){let c=r.cs;if(r.sobre){const base=F.base.find(b=>b.name===r.sobre).cs;c=c.intersect(base.offset(-.8,"Round"));}else c=c.intersect(dentro);
+      for(const o of F.rel)if(o!==r&&o.sobre===undefined&&r.sobre===undefined&&F.rel.indexOf(o)<F.rel.indexOf(r))c=c.subtract(o.cs); // sin solapes entre relieves
+      if(!c.isEmpty())P.push({m:bis(c,REL,t,.4,2),name:r.name,color:r.color});}
+    cambio=t;const NF={campana:"Campana",jengibre:"Hombre de jengibre",calcetin:"Calcetín",muneco:"Muñeco de nieve",baston:"Bastón de caramelo",angel:"Ángel"};
+    tit=NF[S.figura];det=`${nf(D)} mm de alto`+(S.figura==="calcetin"&&S.nomfig.trim()?` · «${S.nomfig.trim()}»`:"");
+    if(D<50)avisos.push("Por debajo de 50 mm los detalles en relieve quedan muy pequeños: mejor 60 mm o más.");
+  }else{
+    const H=D,s=arbol(H,+S.pisos,S.estrellaarb);montar.y0=0;const HtA=arbol.Ht,zEst=arbol.est,sB=S.estrellaarb?arbol(H,+S.pisos,false):s,{A,B}=encastre(s,sB),a=S.colgador?conArgolla(A,2.2):A,[a2,b2]=repartir([a,B]);
+    const ba=a.bounds(),b2a=a2.bounds(),dd=[b2a.min[0]-ba.min[0],b2a.min[1]-ba.min[1]],bb=B.bounds(),bb2=b2.bounds(),db=[bb2.min[0]-bb.min[0],bb2.min[1]-bb.min[1]];
+    let ar=a,est=null;
+    if(S.estrellaarb){est=a.intersect(zEst);ar=a.subtract(zEst);
+      const ps=reg(ar.decompose()).sort((x,y)=>y.area()-x.area());if(ps.length>1){ar=ps[0];est=CS.union([est,...ps.slice(1)]);}} // islas sueltas junto a la estrella van con ella
+    // bolitas en relieve: en cada piso, lejos de la ranura y del borde
+    const bol=(pieza,sem)=>{if(!S.bolitas)return [null,null];const r=Math.max(1.8,H*.032),zona=pieza.offset(-(r+1.4),"Round").subtract(rect(-(t+S.holg)/2-r-1.5,-1,(t+S.holg)/2+r+1.5,H*2)),rnd=azar(sem),L1=[],L2=[];
+      const paso=(HtA-H*.11)/(+S.pisos+.6);
+      for(let i=0;i<+S.pisos;i++)for(const f of [.35,.8]){const y=H*.11+(i+f)*paso;for(let j=-6;j<=6;j++){const x=j*H*.07+(f>.5?H*.035:0),y2=y+(rnd()-.5)*H*.02,c=circ(r,x,y2,24);
+        if(circ(.15,x,y2,8).subtract(zona).isEmpty())((i+j)%2?L1:L2).push(c);}}
+      return [L1.length?CS.union(L1):null,L2.length?CS.union(L2):null];};
+    const c1=C.principal===C.arbol?C.contraste:C.principal,[a1,a2b]=bol(ar,5),[b1,b2b]=bol(B,9);
+    const flatA=[{m:bis(ar,t),color:C.arbol,name:"Árbol A (ranura abajo)"},...(est?[{m:bis(est,t),color:C.metal,name:"Estrella"}]:[]),...(a1?[{m:bis(a1,REL,t,.4,2),color:c1,name:"Bolitas A"}]:[]),...(a2b?[{m:bis(a2b,REL,t,.4,2),color:C.metal,name:"Bolitas doradas A"}]:[])];
+    const flatB=[{m:bis(B,t),color:C.arbol,name:"Árbol B (ranura arriba)"},...(b1?[{m:bis(b1,REL,t,.4,2),color:c1,name:"Bolitas B"}]:[]),...(b2b?[{m:bis(b2b,REL,t,.4,2),color:C.metal,name:"Bolitas doradas B"}]:[])];
+    P=[...flatA.map(o=>({...o,m:o.m.translate([...dd,0])})),...flatB.map(o=>({...o,m:o.m.translate([...db,0])}))];
+    V=montar(flatA,flatB);if(S.bolitas)cambio=t;tit="Árbol 3D de encastre";det=`${S.pisos} pisos · ${nf(H)} mm de alto`;
+  }
+  if(enEncastre()){if(t<2)avisos.push("Con menos de 2 mm de grosor las ranuras quedan débiles: mejor 2,4 mm o más.");det+=` · holgura ${nf(S.holg,2)} mm`;}
+  if(S.modo!=="bola3d")det+=` · ${nf(t,1)} mm`;
+  // centrar y apoyar en la cama
+  const {mn,mx}=caja3(P),mov=[-(mn[0]+mx[0])/2,-(mn[1]+mx[1])/2,-mn[2]];P=P.map(o=>({...o,m:o.m.translate(mov)}));
+  const ancho=mx[0]-mn[0],alto=mx[1]-mn[1];
+  if(ancho>CAMA||alto>CAMA)avisos.push(`Ocupa ${nf(ancho)} × ${nf(alto)} mm: no cabe en una cama de ${CAMA} × ${CAMA} mm. Reduce el tamaño${S.lote?" o imprime el lote en dos tandas":""}.`);
+  const vol=P.reduce((s,o)=>s+o.m.volume(),0);
+  return {P,V,tit,det,avisos,vol,cambio,dims:[ancho,alto,mx[2]-mn[2]]};}
+function montar(As,Bs){const t=S.grosor,y0=-(montar.y0??0); // piezas planas (z de 0 a t…) puestas de pie y cruzadas; la base apoya en z = 0
+  return [...As.map(o=>({...o,m:o.m.translate([0,0,-t/2]).rotate([90,0,0]).translate([0,0,y0])})),...(Bs||[]).map(o=>({...o,m:o.m.translate([0,0,-t/2]).rotate([90,0,0]).rotate([0,0,90]).translate([0,0,y0])}))];}
+
+let ocupado=false,otra=false;
+async function pintar(){if(ocupado){otra=true;return;}ocupado=true;
+  try{do{otra=false;await pintar0();}while(otra);}finally{ocupado=false;}}
+async function pintar0(){
+  st("Calculando…");await new Promise(r=>setTimeout(r,20));limpiar();
+  try{
+    const R=await calcular();piezas=R.P;volTot=R.vol;
+    grupo.clear();
+    const verV=R.V&&((S.modo==="bola3d"&&S.b3mont)||(S.montado&&enEncastre()));
+    for(const {m,color} of (verV?R.V:R.P)){const k=m.getMesh(),geo=new T.BufferGeometry();
+      geo.setAttribute("position",new T.BufferAttribute(k.vertProperties.slice(0),k.numProp));geo.setIndex(new T.BufferAttribute(k.triVerts.slice(0),1));
+      const me=new T.Mesh(BU.toCreasedNormals(geo,Math.PI/7),mat(color));me.castShadow=true;me.receiveShadow=true;grupo.add(me);}
+    $("#tnom").textContent=R.tit;$("#tdet").textContent=R.det;
+    const g=R.vol/1000*PLA,metros=R.vol/(Math.PI*.875*.875)/1000;
+    let h=`${nf(R.dims[0])} × ${nf(R.dims[1])} × ${nf(R.dims[2],1)} mm · ${R.P.length} ${R.P.length>1?"partes":"parte"}<br>PLA: <b>${nf(g,1)} g</b> · unos ${nf(metros,1)} m de filamento de 1,75 mm`;
+    if(R.cambio&&!C.mono)h+=`<br>Cambio de color a <b>${nf(R.cambio,1)} mm</b> (pausa en esa capa)`;
+    h+=R.avisos.map(a=>`<div class="an-aviso">${a}</div>`).join("");
+    $("#info").innerHTML=h;st("");
+  }catch(e){console.error(e);st("No se pudo calcular: "+e.message,true);}}
+
+// ================= interfaz =================
+$("#paleta").innerHTML=Object.entries(PAL).map(([k,p])=>`<button data-p="${k}" aria-pressed="${k===S.paleta}"><i>${(p.mono?[MONO[0].c]:[p.principal,p.contraste,p.metal,p.arbol]).map(c=>`<span style="background:${c}"></span>`).join("")}</i>${p.n}</button>`).join("");
+$("#monocol").innerHTML=MONO.map(m=>`<button data-c="${m.k}" aria-pressed="${m.k===S.monocolor}"><i><span style="background:${m.c}"></span></i>${m.n}</button>`).join("");
+const marcar=(cont,attr,val)=>$$(cont+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset[attr]===String(val)));
+const MINI_F={campana:"Campana metalizada con lazo y franja en relieve; el badajo sale aparte.",jengibre:"Galleta con glaseado en relieve: ojos, sonrisa, botones y puños. Siempre en tonos de galleta.",calcetin:"Calcetín con puño en contraste y el nombre en relieve: el clásico personalizado.",muneco:"Tres bolas de nieve con sombrero, bufanda, nariz de zanahoria y botones.",baston:"Bastón con rayas en relieve: se cuelga del propio gancho.",angel:"Ángel con alas y túnica; la aureola hace de argolla para colgarlo."};
+const MINI_E={dendrita:"Ramas con ramitas, como los copos de las nevadas frías: el más vistoso.",estelar:"Brazos limpios con pocas ramas y remates en la punta: aguanta bien en tamaños pequeños.",placa:"Un hexágono calado en el centro y brazos cortos: muy resistente."};
+function verSecs(){const m=S.modo;$("#monocol").hidden=!PAL[S.paleta].mono;$("#palmini").textContent=PAL[S.paleta].d+" Filamentos: "+PAL[S.paleta].fil+".";$("#seccopo").hidden=m!=="copo";$("#secestrella").hidden=m!=="estrella";$("#secbola").hidden=m!=="bola"&&m!=="bola3d";$("#bolah2").textContent=m==="bola3d"?"Bola 3D con nombre":"Medallón con nombre";$("#medopc").hidden=m!=="bola";$("#b3opc").hidden=m!=="bola3d";$("#secarbol").hidden=m!=="arbol";$("#secfigura").hidden=m!=="figura";$("#filanomfig").hidden=S.figura!=="calcetin";$("#figmini").textContent=MINI_F[S.figura];
+  $("#secenc").hidden=!enEncastre();$("#estmini").textContent=MINI_E[S.estilo];$("#tamlbl").textContent=m==="arbol"||m==="figura"?"Alto (mm)":"Diámetro (mm)";}
+const seg=(sel,attr,fn)=>$(sel).onclick=async e=>{const b=e.target.closest("button");if(!b)return;fn(b.dataset[attr]);marcar(sel,attr,b.dataset[attr]);verSecs();await pintar();encuadrar();};
+seg("#modo","m",v=>{S.modo=v;if(v==="bola3d"){if(S.tam>100){S.tam=70;$("#tam").value=70;}if(S.grosor>2){S.grosor=2;$("#grosor").value=2;}}});seg("#estilo","s",v=>{S.estilo=v;});seg("#puntas","p",v=>{S.puntas=+v;});seg("#estiloe","e",v=>{S.estiloe=v;});
+seg("#deco","d",v=>{S.deco=v;});seg("#paleta","p",v=>{S.paleta=v;});seg("#monocol","c",v=>{S.monocolor=v;});seg("#deco3d","d",v=>{S.deco3d=v;});seg("#figura","f",v=>{S.figura=v;});seg("#pisos","p",v=>{S.pisos=+v;});seg("#holg","h",v=>{S.holg=+v;});
+const num=(id,k,mn,mx)=>$("#"+id).onchange=async()=>{const v=+$("#"+id).value;if(v>=mn&&v<=mx){S[k]=v;await pintar();encuadrar();}else $("#"+id).value=S[k];};
+num("tam","tam",30,160);num("grosor","grosor",1.6,5);num("semilla","semilla",1,99999);
+const chk=(id,k)=>$("#"+id).onchange=async()=>{S[k]=$("#"+id).checked;verSecs();await pintar();encuadrar();};
+$("#lote").onchange=async()=>{S.lote=$("#lote").checked;if(S.lote&&S.tam>65){S.tam=60;$("#tam").value=60;}await pintar();encuadrar();}; // 6 copos de 60 mm caben en una cama de 220 mm
+chk("brillo","brillo");chk("bolitas","bolitas");chk("enc3d","enc3d");chk("estrellaarb","estrellaarb");chk("colgador","colgador");chk("montado","montado");chk("b3mont","b3mont");
+$("#otro").onclick=async()=>{S.semilla=1+Math.floor(Math.random()*99999);$("#semilla").value=S.semilla;await pintar();};
+$("#nomfig").onchange=async()=>{S.nomfig=$("#nomfig").value;await pintar();};
+$("#nombre").onchange=async()=>{S.nombre=$("#nombre").value;await pintar();};
+const slug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const nombre=ext=>(S.modo==="copo"?(S.lote?`copos-nieve_${S.estilo}_${S.semilla}-${S.semilla+5}`:`copo-nieve_${S.estilo}_${S.semilla}`):S.modo==="estrella"?`estrella_${S.puntas}-puntas_${S.estiloe}${S.enc3d?"_encastre":""}`:S.modo==="bola"?`medallon_${slug(S.nombre||"liso")}`:S.modo==="bola3d"?`bola-3d_${slug(S.nombre||"lisa")}_2-mitades`:S.modo==="figura"?`${S.figura}${S.figura==="calcetin"&&S.nomfig.trim()?"_"+slug(S.nomfig):""}`:`arbol-encastre_${S.pisos}-pisos`)+`_${S.tam}mm.${ext}`;
+function bajar(datos,n,tipo){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([datos],{type:tipo}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+const crudo=m=>{const g=m.getMesh();return{v:g.vertProperties,t:g.triVerts};};
+$("#bstl").onclick=()=>{const u=unir(piezas.map(p=>p.m));bajar(stl([crudo(u)],"EXPERTOS3D adornos de Navidad 3D"),nombre("stl"),"model/stl");st("STL descargado.");};
+$("#b3mf").onclick=async()=>{bajar(await mf3(piezas.map(p=>({...crudo(p.m),name:p.name,color:p.color})),"EXPERTOS3D adornos de Navidad 3D"),nombre("3mf"),"model/3mf");st("3MF descargado: "+piezas.length+(piezas.length>1?" partes.":" parte."));};
+
+verSecs();await pintar();encuadrar();
+</script>
+</body>
+</html>
